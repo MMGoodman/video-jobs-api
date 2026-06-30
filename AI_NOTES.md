@@ -1,33 +1,29 @@
 # AI Notes
 
-The assignment encourages AI use and asks how critically it was used. This file documents that honestly.
+The assignment asks how I used AI tools. Here is an honest summary.
 
-## Tools used
+## What I used
 
-- **Claude (Anthropic)** — used as a pair-programming assistant: to plan the architecture, scaffold each layer, explain concepts I wasn't sure about, and review the flow end to end. My focus throughout was on understanding *how the system fits together* rather than memorizing syntax, so I could explain and defend every decision.
+I used **Claude** as a helper while building this project. I used it to plan how to organize the code, to write the code for each part, and to explain things I wasn't sure about. My main goal was to understand how the whole system works — not just to copy code — so that I can explain every part of it.
 
-## How I directed it
+## How I worked with it
 
-I worked layer by layer instead of asking for the whole project at once. For each file I asked for the reasoning first, then the code, then made sure I understood it before moving on. This kept me in control of the design rather than just pasting output.
+I built the project one part at a time instead of asking for everything at once. For each file I first asked Claude to explain what it does and why, then to write the code, and I made sure I understood it before moving on. This way I stayed in control of the project and understood the decisions behind it.
 
-## Prompts I wrote
+## Examples of how I used it
 
-1. *"Build a video jobs API with Express — routes, controller, service, store, processor, validation, and consistent error handling. Explain each layer before giving the code."*
-   This produced the layered structure the project uses.
+- I asked it to help me split the project into separate parts (routes, controller, service, storage, processor, validation, errors) so the code would be organized and easy to follow.
+- I asked it to explain why the create-job request should return right away instead of waiting for the processing to finish. This is why a new job is returned immediately as "pending" and the processing happens in the background.
+- When my first attempt at input validation was not clear enough, I asked it to make the checks safer — for example, to only check optional fields if they were actually sent, and to set default values for the list query.
 
-2. *"Explain why the create-job endpoint shouldn't wait for the processor to finish."*
-   This clarified the background-processing decision: the job is returned immediately as `pending` and processed asynchronously.
+## A time the AI was wrong
 
-3. A refined prompt: my first request for validation was vague and produced checks that didn't cover optional fields well. I refined it to *"validate optional fields only if they were actually sent, and normalize query params with defaults"*, which produced the defensive validation the project now uses.
+When I was setting up Git, the ignore file (`.gitignore`) was placed in the wrong folder, so the large `node_modules` folder was being added to Git by mistake. I noticed this when I checked the tracked files and saw hundreds of `node_modules` entries. I fixed it by moving the ignore file to the right place and removing `node_modules` from Git. The lesson: always check that something actually worked instead of assuming it did.
 
-## A time the AI was wrong / suboptimal
+## A suggestion I changed
 
-When setting up Git, the `.gitignore` ended up inside the `src/` folder instead of the project root, so `node_modules` was still being tracked. I caught this by checking `git ls-files` and seeing hundreds of `node_modules/` entries. I moved `.gitignore` to the root, ran `git rm -r --cached node_modules`, and confirmed it was clean. The lesson: don't trust that a generated setup step worked — verify it.
-
-## A suggestion I overrode
-
-An early version generated the short job ID with `Math.random()`. For uniqueness I preferred `crypto.randomBytes`, which gives stronger randomness and a much lower chance of collisions between job IDs. I kept the simpler approach only where readability mattered more than collision risk, and noted the tradeoff.
+At first the short job ID was created using `Math.random()`. I preferred to use Node's `crypto` module instead, because it gives more random values and a smaller chance that two jobs get the same ID.
 
 ## Summary
 
-AI accelerated the scaffolding and helped me reason about the design, but the architectural choices, the verification, and the corrections were mine. The goal was to be able to explain the whole system in a follow-up interview — which is how I worked through it.
+AI helped me build faster and understand the design, but the decisions, the checking, and the fixes were mine. My goal was to be able to explain the whole project in an interview — which is how I worked on it.
