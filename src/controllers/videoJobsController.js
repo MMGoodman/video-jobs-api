@@ -3,8 +3,12 @@
 // תפקיד הקובץ: לקבל את הבקשה (req), לחלץ נתונים,
 // לקרוא ל-validation ול-service, ולהחזיר תשובה (res).
 // שגיאות מועברות ל-next כדי שהמטפל המרכזי יטפל בהן.
-// ============================================================
 
+// videoJobsController.js — The mediator between HTTP and logic
+// Role of this file: Receive the request (req), extract data,
+// call validation and service, and return a response (res).
+// Errors are passed to next() so the centralized handler can handle them.
+// ============================================================
 const service = require('../services/videoJobsService');
 const { validateCreateJob, validateListQuery } = require('../validation/validators');
 

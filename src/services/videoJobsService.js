@@ -3,8 +3,12 @@
 // תפקיד הקובץ: ליצור ג'וב חדש, לשלוף ג'וב לפי מזהה,
 // ולהחזיר רשימה מסוננת עם עמודים (pagination).
 // משתמש ב-store לאחסון וב-processor כדי להתחיל את העיבוד.
-// ============================================================
 
+// videoJobsService.js — The business logic of the jobs
+// Role of this file: Create a new job, retrieve a job by ID,
+// and return a filtered list with pagination.
+// Uses store for storage and processor to start the processing.
+// ============================================================
 const crypto = require('crypto');
 const store = require('../store/jobStore');
 const processor = require('../processor/processor');
