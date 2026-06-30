@@ -9,7 +9,7 @@
 // and return a filtered list with pagination.
 // Uses store for storage and processor to start the processing.
 // ============================================================
-const crypto = require('crypto');
+const crypto = require('crypto'); // For generating unique job IDs
 const store = require('../store/jobStore');
 const processor = require('../processor/processor');
 const { jobNotFound } = require('../errors/errors');
@@ -17,7 +17,7 @@ const { jobNotFound } = require('../errors/errors');
 // Creates a new job, saves it as "pending", and kicks off processing.
 function createJob(videoUrl, operation, options) {
   const job = {
-    jobId: 'job_' + crypto.randomBytes(6).toString('hex'),
+    jobId: 'job_' + crypto.randomBytes(6).toString('hex'), 
     videoUrl,
     operation,
     options: options || {},

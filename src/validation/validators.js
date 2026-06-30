@@ -88,4 +88,5 @@ function validateListQuery(query) {
 module.exports = {
   validateCreateJob,
   validateListQuery,
+   isValidHttpUrl,
 };

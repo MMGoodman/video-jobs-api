@@ -15,7 +15,7 @@ const { validateCreateJob, validateListQuery } = require('../validation/validato
 // POST /api/video-jobs
 function createJob(req, res, next) {
   try {
-    const { videoUrl, operation, options } = validateCreateJob(req.body);
+    const { videoUrl, operation, options } = validateCreateJob(req.body);  // בודק את הקלט ומחזיר אובייקט נקי
     const job = service.createJob(videoUrl, operation, options);
 
     res.status(201).json({
