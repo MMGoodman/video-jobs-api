@@ -3,6 +3,9 @@
 // תפקיד הקובץ: לבנות את אפליקציית Express ולייצא אותה.
 // server.js הוא זה שמריץ אותה בפועל.
 // ============================================================
+// app.js — builds the Express application and wires everything together:
+// middleware, routes, and error handling. server.js runs it.
+// ============================================================
 
 const express = require('express');
 const videoJobsRouter = require('./routes/videoJobs');
